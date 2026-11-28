@@ -17,7 +17,7 @@ or wheel. Whitehat-authored rules and examples are Apache-2.0.
 | trustme | 1.2.1 | Test-only ephemeral TLS certificates | MIT, https://github.com/python-trio/trustme |
 | Ruff | 0.16.7 | Correctness adapter and development checks | MIT, https://github.com/astral-sh/ruff |
 | PyPA build | 1.6.1 | Release audit | MIT, https://github.com/pypa/build |
-| setuptools | 84.0.0 | Release audit backend | MIT, https://github.com/pypa/setuptools |
+| setuptools | 84.1.0 | Release audit backend | MIT, https://github.com/pypa/setuptools |
 
 The Opengrep adapter uses newly authored rules in `whitehat/security_rules.py`
 and the fixed Express/TypeScript profile in `whitehat/source_profiles.py`.

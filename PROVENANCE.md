@@ -13,7 +13,7 @@ operator tools are installed separately and are not vendored:
 - Ruff `0.16.7` for the correctness adapter and development checks.
 - Hypothesis `6.168.0` and graphql-core `3.2.12` for optional fuzz generation and
   offline GraphQL understanding; Atheris `3.1.0` for reviewed fixed source profiles.
-- PyPA build `1.6.1` and setuptools `84.0.0` for release-audit builds.
+- PyPA build `1.6.1` and setuptools `84.1.0` for release-audit builds.
 
 The security-review rules, report parsers, templates, and teaching fixtures were
 newly authored for Whitehat. Upstream formats and native target serialization
