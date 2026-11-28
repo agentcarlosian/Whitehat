@@ -1,9 +1,12 @@
 import tempfile
+import tomllib
 import unittest
 from pathlib import Path
 
 from whitehat.release_audit import (
     APACHE_2_LICENSE_SHA256,
+    BUILD_VERSION,
+    SETUPTOOLS_VERSION,
     ReleaseAuditError,
     _archive_path,
     _release_inventory,
@@ -16,6 +19,15 @@ ROOT = Path(__file__).resolve().parents[1]
 
 
 class ReleaseAuditTests(unittest.TestCase):
+    def test_release_tool_pins_match_project_metadata(self) -> None:
+        project = tomllib.loads((ROOT / "pyproject.toml").read_text(encoding="utf-8"))
+        self.assertIn(
+            f"setuptools>={SETUPTOOLS_VERSION}", project["build-system"]["requires"]
+        )
+        release = project["project"]["optional-dependencies"]["release"]
+        self.assertIn(f"build=={BUILD_VERSION}", release)
+        self.assertIn(f"setuptools=={SETUPTOOLS_VERSION}", release)
+
     def test_release_inventory_exactly_covers_package_source(self) -> None:
         inventory = _release_inventory(ROOT)
         package_files = [value for value in inventory if value.startswith("whitehat/")]
